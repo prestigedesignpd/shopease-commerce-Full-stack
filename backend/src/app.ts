@@ -66,6 +66,16 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }))
   app.use(express.urlencoded({ extended: true, limit: '1mb' }))
 
+  // Root status endpoint
+  app.get('/', (_req, res) => {
+    sendSuccess(res, {
+      status: 'ok',
+      service: 'shopease-api',
+      health: '/api/health',
+      timestamp: new Date().toISOString(),
+    })
+  })
+
   // Health Check
   app.get('/api/health', (_req, res) => {
     sendSuccess(res, {

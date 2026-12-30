@@ -41,8 +41,9 @@ const envSchema = z.object({
 const parsed = envSchema.safeParse(process.env)
 
 if (!parsed.success) {
-  console.error('Invalid environment configuration:', parsed.error.flatten().fieldErrors)
-  process.exit(1)
+  const details = parsed.error.flatten().fieldErrors
+  console.error('Invalid environment configuration:', details)
+  throw new Error(`Invalid environment configuration: ${JSON.stringify(details)}`)
 }
 
 if (
@@ -52,8 +53,10 @@ if (
     parsed.data.JWT_SECRET.length < 32 ||
     parsed.data.ADMIN_JWT_SECRET.length < 32)
 ) {
-  console.error('SECURITY ERROR: Production requires strong 32+ char JWT_SECRET and ADMIN_JWT_SECRET.')
-  process.exit(1)
+  const msg =
+    'SECURITY ERROR: Production requires strong 32+ char JWT_SECRET and ADMIN_JWT_SECRET in environment variables.'
+  console.error(msg)
+  throw new Error(msg)
 }
 
 export const env = {
