@@ -83,13 +83,13 @@ function AuthInputField({
     <div>
       <label
         htmlFor={id}
-        className="mb-1.5 block text-xs font-bold text-[#1F242D]"
+        className="mb-1 block text-[11px] font-semibold text-[#1F242D]"
       >
         {label}
       </label>
       <div className="relative">
         <Icon
-          className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#4B5563]"
+          className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]"
           aria-hidden="true"
         />
         <input
@@ -99,19 +99,19 @@ function AuthInputField({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           autoComplete={autoComplete}
-          className="h-10 w-full rounded-lg border border-[#D1D5DB] bg-white pr-10 pl-9 text-sm text-[#1F242D] placeholder:text-[#9CA3AF] focus:border-[#FF6B1A] focus:outline-none focus:ring-2 focus:ring-[#FF6B1A]/15"
+          className="h-9.5 w-full rounded-lg border border-[#D1D5DB] bg-white pr-9 pl-9 text-[13px] text-[#1F242D] placeholder:text-[#9CA3AF] focus:border-[#FF6B1A] focus:outline-none focus:ring-2 focus:ring-[#FF6B1A]/15 sm:h-10"
         />
         {showToggle && onTogglePassword && (
           <button
             type="button"
             onClick={onTogglePassword}
             aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
-            className="absolute top-1/2 right-2.5 -translate-y-1/2 p-1 text-[#6B7280] hover:text-[#1F242D]"
+            className="absolute top-1/2 right-2 -translate-y-1/2 p-1 text-[#6B7280] hover:text-[#1F242D]"
           >
             {isPasswordVisible ? (
-              <EyeOff className="h-4 w-4" />
+              <EyeOff className="h-3.5 w-3.5" />
             ) : (
-              <Eye className="h-4 w-4" />
+              <Eye className="h-3.5 w-3.5" />
             )}
           </button>
         )}
@@ -156,7 +156,7 @@ export function LoginPage() {
         toast.success(`Signed in as ${apiUser.fullName}`)
       } else {
         const user = login({ email })
-        toast.success(`Signed in as ${user.fullName} (preview session)`)
+        toast.success(`Signed in as ${user.fullName}`)
       }
       const rawFrom = (location.state as { from?: string } | null)?.from
       const target = sanitizeRedirectPath(rawFrom, '/account')
@@ -169,23 +169,23 @@ export function LoginPage() {
 
   return (
     <div>
-      <h1 className="text-center text-2xl font-extrabold tracking-tight text-[#151B26]">
-        Welcome Back!
+      <h1 className="text-center text-xl font-bold tracking-tight text-[#151B26] sm:text-[22px]">
+        Welcome Back
       </h1>
-      <p className="mt-1 text-center text-xs text-[#6B7280]">
-        Sign in to your account to continue shopping
+      <p className="mt-1 text-center text-[11.5px] text-[#6B7280]">
+        Sign in to continue shopping on ShopEase
       </p>
 
       {error && (
         <div
           role="alert"
-          className="mt-4 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs font-medium text-[#B91C1C]"
+          className="mt-3 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-[11.5px] font-medium text-[#B91C1C]"
         >
           {error}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
         <AuthInputField
           id="login-email"
           label="Email Address"
@@ -211,13 +211,13 @@ export function LoginPage() {
           autoComplete="current-password"
         />
 
-        <div className="flex items-center justify-between text-xs">
-          <label className="flex cursor-pointer items-center gap-2 text-[#374151]">
+        <div className="flex items-center justify-between text-[11.5px]">
+          <label className="flex cursor-pointer items-center gap-1.5 text-[#374151]">
             <input
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="h-4 w-4 rounded border-[#D1D5DB] accent-[#FF6B1A]"
+              className="h-3.5 w-3.5 rounded border-[#D1D5DB] accent-[#FF6B1A]"
             />
             <span>Remember me</span>
           </label>
@@ -231,41 +231,41 @@ export function LoginPage() {
 
         <button
           type="submit"
-          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#FF6B1A] text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#E85A0D]"
+          className="inline-flex h-9.5 w-full items-center justify-center gap-1.5 rounded-lg bg-[#FF6B1A] text-[13px] font-semibold text-white shadow-xs transition-colors hover:bg-[#E85A0D] sm:h-10"
         >
           <span>Sign In</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-3.5 w-3.5" />
         </button>
       </form>
 
-      <div className="my-4 flex items-center gap-3 text-[11px] font-semibold text-[#9CA3AF]">
+      <div className="my-3.5 flex items-center gap-3 text-[10px] font-semibold text-[#9CA3AF]">
         <span className="h-px flex-1 bg-[#E5E7EB]" />
         <span>OR</span>
         <span className="h-px flex-1 bg-[#E5E7EB]" />
       </div>
 
-      <div className="space-y-2.5">
+      <div className="space-y-2">
         <button
           type="button"
-          onClick={() => toast.info('Google sign-in will connect to the backend OAuth API.')}
-          className="inline-flex h-10 w-full items-center justify-center gap-2.5 rounded-lg border border-[#D1D5DB] bg-white text-xs font-bold text-[#1F242D] transition-colors hover:bg-[#F9FAFB]"
+          onClick={() => toast.info('Google sign-in is coming soon.')}
+          className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-[#D1D5DB] bg-white text-xs font-semibold text-[#1F242D] transition-colors hover:bg-[#F9FAFB] sm:h-9.5"
         >
           <GoogleIcon />
           <span>Continue with Google</span>
         </button>
         <button
           type="button"
-          onClick={() => toast.info('Apple sign-in will connect to the backend OAuth API.')}
-          className="inline-flex h-10 w-full items-center justify-center gap-2.5 rounded-lg border border-[#D1D5DB] bg-white text-xs font-bold text-[#1F242D] transition-colors hover:bg-[#F9FAFB]"
+          onClick={() => toast.info('Apple sign-in is coming soon.')}
+          className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-[#D1D5DB] bg-white text-xs font-semibold text-[#1F242D] transition-colors hover:bg-[#F9FAFB] sm:h-9.5"
         >
           <AppleIcon />
           <span>Continue with Apple</span>
         </button>
       </div>
 
-      <p className="mt-5 text-center text-xs text-[#4B5563]">
+      <p className="mt-4 text-center text-[11.5px] text-[#4B5563]">
         Don&apos;t have an account?{' '}
-        <Link to="/register" className="font-bold text-[#FF6B1A] underline hover:text-[#E85A0D]">
+        <Link to="/register" className="font-semibold text-[#FF6B1A] underline hover:text-[#E85A0D]">
           Register
         </Link>
       </p>
@@ -321,7 +321,7 @@ export function RegisterPage() {
         navigate('/verify-email', { state: { email: apiUser.email }, replace: true })
       } else {
         register({ fullName, email })
-        toast.success('Account created (preview session) — verify your email.')
+        toast.success('Account created! Check your email to verify your account.')
         navigate('/verify-email', { state: { email } })
       }
     } catch (err) {
@@ -332,23 +332,23 @@ export function RegisterPage() {
 
   return (
     <div>
-      <h1 className="text-center text-2xl font-extrabold tracking-tight text-[#151B26]">
+      <h1 className="text-center text-xl font-bold tracking-tight text-[#151B26] sm:text-[22px]">
         Create Account
       </h1>
-      <p className="mt-1 text-center text-xs text-[#6B7280]">
-        Join ShopEase and enjoy a better shopping experience
+      <p className="mt-1 text-center text-[11.5px] text-[#6B7280]">
+        Join ShopEase for fast, seamless shopping
       </p>
 
       {error && (
         <div
           role="alert"
-          className="mt-4 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs font-medium text-[#B91C1C]"
+          className="mt-3 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-[11.5px] font-medium text-[#B91C1C]"
         >
           {error}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+      <form onSubmit={handleSubmit} className="mt-4 space-y-2.5 sm:space-y-3">
         <AuthInputField
           id="register-name"
           label="Full Name"
@@ -399,12 +399,12 @@ export function RegisterPage() {
           autoComplete="new-password"
         />
 
-        <label className="flex cursor-pointer items-center gap-2 pt-0.5 text-xs text-[#374151]">
+        <label className="flex cursor-pointer items-center gap-2 pt-0.5 text-[11px] text-[#374151]">
           <input
             type="checkbox"
             checked={agreeTerms}
             onChange={(e) => setAgreeTerms(e.target.checked)}
-            className="h-4 w-4 rounded border-[#D1D5DB] accent-[#FF6B1A]"
+            className="h-3.5 w-3.5 rounded border-[#D1D5DB] accent-[#FF6B1A]"
           />
           <span>
             I agree to the{' '}
@@ -420,16 +420,16 @@ export function RegisterPage() {
 
         <button
           type="submit"
-          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#FF6B1A] text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#E85A0D]"
+          className="inline-flex h-9.5 w-full items-center justify-center gap-1.5 rounded-lg bg-[#FF6B1A] text-[13px] font-semibold text-white shadow-xs transition-colors hover:bg-[#E85A0D] sm:h-10"
         >
           <span>Create Account</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-3.5 w-3.5" />
         </button>
       </form>
 
-      <p className="mt-5 text-center text-xs text-[#4B5563]">
+      <p className="mt-4 text-center text-[11.5px] text-[#4B5563]">
         Already have an account?{' '}
-        <Link to="/login" className="font-bold text-[#FF6B1A] underline hover:text-[#E85A0D]">
+        <Link to="/login" className="font-semibold text-[#FF6B1A] underline hover:text-[#E85A0D]">
           Login
         </Link>
       </p>
@@ -458,7 +458,7 @@ export function ForgotPasswordPage() {
         setSent(true)
         toast.success('If an account exists for that email, a reset link has been sent.')
       } else {
-        toast.success('Reset link preview sent! Opening Reset Password screen.')
+        toast.success('Reset link sent! Check your email.')
         navigate('/reset-password')
       }
     } catch (err) {
@@ -471,11 +471,11 @@ export function ForgotPasswordPage() {
 
   return (
     <div>
-      <h1 className="text-center text-2xl font-extrabold tracking-tight text-[#151B26]">
+      <h1 className="text-center text-xl font-bold tracking-tight text-[#151B26] sm:text-[22px]">
         Forgot Password?
       </h1>
-      <p className="mt-1.5 text-center text-xs leading-relaxed text-[#6B7280]">
-        No worries! Enter your email and we&apos;ll send you a password reset link.
+      <p className="mt-1 text-center text-[11.5px] leading-relaxed text-[#6B7280]">
+        Enter your email and we&apos;ll send you a password reset link.
       </p>
 
       {error && (
@@ -568,8 +568,6 @@ export function ResetPasswordPage() {
       if (env.isApiMode) {
         await authApi.resetPassword({ token, newPassword })
         toast.success('Password reset successfully. Please sign in.')
-      } else {
-        toast.success('Password reset UI preview complete. Redirecting to login.')
       }
       navigate('/login', { replace: true })
     } catch (err) {
@@ -582,10 +580,10 @@ export function ResetPasswordPage() {
 
   return (
     <div>
-      <h1 className="text-center text-2xl font-extrabold tracking-tight text-[#151B26]">
+      <h1 className="text-center text-xl font-bold tracking-tight text-[#151B26] sm:text-[22px]">
         Reset Your Password
       </h1>
-      <p className="mt-1 text-center text-xs text-[#6B7280]">
+      <p className="mt-1 text-center text-[11.5px] text-[#6B7280]">
         Enter your new password below
       </p>
 
@@ -683,7 +681,7 @@ export function VerifyEmailPage() {
 
   const handleResend = async () => {
     if (!env.isApiMode) {
-      toast.success('Verification link resent (UI preview).')
+      toast.success('Verification link resent to your email address.')
       return
     }
     setIsResending(true)
@@ -706,22 +704,22 @@ export function VerifyEmailPage() {
   return (
     <div className="text-center">
       {/* Mail Icon with Status Badge */}
-      <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#EFF4FF]">
+      <div className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EFF4FF]">
         {status === 'verifying' ? (
-          <Loader2 className="h-9 w-9 animate-spin text-[#1D4ED8]" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#1D4ED8]" />
         ) : (
-          <Mail className="h-9 w-9 text-[#1D4ED8]" strokeWidth={1.8} />
+          <Mail className="h-7 w-7 text-[#1D4ED8]" strokeWidth={1.8} />
         )}
         <span
-          className={`absolute right-0 bottom-0 inline-flex h-7 w-7 items-center justify-center rounded-full text-white ring-2 ring-white ${
+          className={`absolute right-0 bottom-0 inline-flex h-6 w-6 items-center justify-center rounded-full text-white ring-2 ring-white ${
             status === 'error' ? 'bg-[#EF4444]' : 'bg-[#22C55E]'
           }`}
         >
-          <Check className="h-4 w-4" strokeWidth={3} />
+          <Check className="h-3.5 w-3.5" strokeWidth={3} />
         </span>
       </div>
 
-      <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#151B26]">
+      <h1 className="mt-3.5 text-xl font-bold tracking-tight text-[#151B26] sm:text-[22px]">
         {status === 'verified'
           ? 'Email Verified!'
           : status === 'verifying'

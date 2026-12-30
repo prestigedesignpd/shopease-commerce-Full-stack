@@ -41,7 +41,7 @@ export function AdminLoginPage() {
         toast.success(`Signed in as ${admin.fullName}`)
       } else {
         adminLogin({ email })
-        toast.success('Signed in to Admin Portal (preview session)')
+        toast.success('Signed in to Admin Portal')
       }
       const rawFrom = (location.state as { from?: string } | null)?.from
       const target = sanitizeRedirectPath(rawFrom, '/admin', '/admin')
@@ -55,30 +55,30 @@ export function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-[#F4F6FA] px-4 py-8 sm:px-6">
-      <div className="w-full max-w-md rounded-none border border-[#D1D5DB] bg-white p-6 shadow-xs sm:p-8">
-        <div className="mb-6 text-center">
-          <p className="text-xs font-bold tracking-widest text-indigo-600 uppercase">
+    <div className="flex min-h-screen w-full items-center justify-center bg-white px-4 py-6 sm:bg-[#F4F6FA] sm:px-6 sm:py-8">
+      <div className="w-full max-w-[385px] bg-white p-1 sm:rounded-lg sm:border sm:border-[#D1D5DB] sm:p-7 sm:shadow-xs">
+        <div className="mb-5 text-center">
+          <p className="text-[11px] font-bold tracking-widest text-indigo-600 uppercase">
             ShopEase
           </p>
-          <h1 className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-1 font-[family-name:var(--font-heading)] text-xl font-bold tracking-tight text-slate-900 sm:text-[22px]">
             Admin Login
           </h1>
-          <p className="mt-1 text-xs text-[#64748B]">
+          <p className="mt-1 text-[11.5px] text-[#64748B]">
             Sign in to access the operations dashboard
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3.5">
           <div>
             <label
               htmlFor="admin-email"
-              className="mb-1.5 block text-xs font-bold text-[#334155]"
+              className="mb-1 block text-[11px] font-semibold text-[#334155]"
             >
               Email Address
             </label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+              <Mail className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#94A3B8]" />
               <input
                 id="admin-email"
                 type="email"
@@ -86,7 +86,7 @@ export function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@shopease.ng"
-                className="h-11 w-full rounded-none border border-[#CBD5E1] bg-white pr-3.5 pl-10 text-sm text-slate-900 placeholder:text-[#94A3B8] focus:border-indigo-600 focus:outline-none"
+                className="h-9.5 w-full rounded-lg border border-[#CBD5E1] bg-white pr-3 pl-9 text-[13px] text-slate-900 placeholder:text-[#94A3B8] focus:border-indigo-600 focus:outline-none sm:h-10"
               />
             </div>
           </div>
@@ -94,12 +94,12 @@ export function AdminLoginPage() {
           <div>
             <label
               htmlFor="admin-password"
-              className="mb-1.5 block text-xs font-bold text-[#334155]"
+              className="mb-1 block text-[11px] font-semibold text-[#334155]"
             >
               Password
             </label>
             <div className="relative">
-              <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+              <Lock className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#94A3B8]" />
               <input
                 id="admin-password"
                 type={showPassword ? 'text' : 'password'}
@@ -107,15 +107,15 @@ export function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="h-11 w-full rounded-none border border-[#CBD5E1] bg-white pr-10 pl-10 text-sm text-slate-900 placeholder:text-[#94A3B8] focus:border-indigo-600 focus:outline-none"
+                className="h-9.5 w-full rounded-lg border border-[#CBD5E1] bg-white pr-9 pl-9 text-[13px] text-slate-900 placeholder:text-[#94A3B8] focus:border-indigo-600 focus:outline-none sm:h-10"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((p) => !p)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-[#64748B] hover:text-slate-900"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 p-1 text-[#64748B] hover:text-slate-900"
               >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               </button>
             </div>
           </div>
@@ -123,15 +123,15 @@ export function AdminLoginPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex h-11 w-full items-center justify-center rounded-none bg-indigo-600 text-sm font-bold text-white transition-colors hover:bg-indigo-700 disabled:opacity-60"
+            className="inline-flex h-9.5 w-full items-center justify-center rounded-lg bg-indigo-600 text-[13px] font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-60 sm:h-10"
           >
             {isSubmitting ? 'Signing In...' : 'Sign In'}
           </button>
         </form>
 
-        <p className="mt-5 border-t border-slate-100 pt-4 text-center text-[11px] text-slate-500">
+        <p className="mt-4 border-t border-slate-100 pt-3.5 text-center text-[10.5px] leading-relaxed text-slate-500">
           Authorized personnel only. Admin accounts are provisioned exclusively by a
-          Super Admin — there is no public admin signup.
+          Super Admin.
         </p>
       </div>
     </div>

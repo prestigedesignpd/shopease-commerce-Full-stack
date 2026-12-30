@@ -40,7 +40,24 @@ function App() {
   return (
     <>
       <RouterProvider key={catalogVersion} router={router} />
-      <Toaster position="bottom-right" richColors />
+      <Toaster
+        position="top-center"
+        visibleToasts={3}
+        duration={3200}
+        gap={6}
+        offset={12}
+        mobileOffset={10}
+        toastOptions={{
+          unstyled: true,
+          classNames: {
+            toast: 'se-toast',
+            success: 'se-toast-success',
+            error: 'se-toast-error',
+            warning: 'se-toast-warning',
+            info: 'se-toast-info',
+          },
+        }}
+      />
     </>
   )
 }
