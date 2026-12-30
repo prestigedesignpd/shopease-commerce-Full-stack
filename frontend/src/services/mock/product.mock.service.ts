@@ -44,8 +44,18 @@ export interface PaginatedProductsResult {
   totalPages: number
 }
 
+let liveProducts: MockProduct[] | null = null
+
+export function setLiveProducts(items: MockProduct[] | null): void {
+  liveProducts = items && items.length > 0 ? items : null
+}
+
+function getSourceProducts(): readonly MockProduct[] {
+  return liveProducts ?? mockProducts
+}
+
 function applyFilters(params: ProductQueryParams = {}): MockProduct[] {
-  let result = [...mockProducts]
+  let result = [...getSourceProducts()]
 
   if (params.categorySlugs && params.categorySlugs.length > 0) {
     result = result.filter((p) => params.categorySlugs!.includes(p.categorySlug))
@@ -164,12 +174,12 @@ function applyFilters(params: ProductQueryParams = {}): MockProduct[] {
 
 export const mockProductService = {
   getAll(): readonly MockProduct[] {
-    return mockProducts
+    return getSourceProducts()
   },
 
   getCategoryCounts(): Record<string, number> {
     const counts: Record<string, number> = {}
-    for (const product of mockProducts) {
+    for (const product of getSourceProducts()) {
       counts[product.categorySlug] = (counts[product.categorySlug] ?? 0) + 1
     }
     return counts
@@ -177,7 +187,7 @@ export const mockProductService = {
 
   getBrandCounts(): Record<string, number> {
     const counts: Record<string, number> = {}
-    for (const product of mockProducts) {
+    for (const product of getSourceProducts()) {
       if (!product.brand) continue
       counts[product.brand] = (counts[product.brand] ?? 0) + 1
     }
@@ -186,7 +196,7 @@ export const mockProductService = {
 
   getColorCounts(): Record<string, number> {
     const counts: Record<string, number> = {}
-    for (const product of mockProducts) {
+    for (const product of getSourceProducts()) {
       if (!product.colors) continue
       for (const color of product.colors) {
         counts[color] = (counts[color] ?? 0) + 1
@@ -197,7 +207,7 @@ export const mockProductService = {
 
   getSizeCounts(): Record<string, number> {
     const counts: Record<string, number> = {}
-    for (const product of mockProducts) {
+    for (const product of getSourceProducts()) {
       if (!product.sizes) continue
       for (const size of product.sizes) {
         counts[size] = (counts[size] ?? 0) + 1
@@ -207,14 +217,16 @@ export const mockProductService = {
   },
 
   getFlashDeals(limit = 6): readonly MockProduct[] {
-    const featured = mockProducts.filter((p) => p.isFeatured && p.isFlashDeal)
-    const rest = mockProducts.filter((p) => !p.isFeatured && p.isFlashDeal)
+    const source = getSourceProducts()
+    const featured = source.filter((p) => p.isFeatured && p.isFlashDeal)
+    const rest = source.filter((p) => !p.isFeatured && p.isFlashDeal)
     return [...featured, ...rest].slice(0, limit)
   },
 
   getPopularProducts(limit = 6): readonly MockProduct[] {
-    const featured = mockProducts.filter((p) => p.isFeatured && p.isPopular)
-    const rest = mockProducts.filter((p) => !p.isFeatured && p.isPopular)
+    const source = getSourceProducts()
+    const featured = source.filter((p) => p.isFeatured && p.isPopular)
+    const rest = source.filter((p) => !p.isFeatured && p.isPopular)
     return [...featured, ...rest].slice(0, limit)
   },
 
@@ -243,6 +255,6 @@ export const mockProductService = {
   },
 
   getBySlug(slug: string): MockProduct | undefined {
-    return mockProducts.find((p) => p.slug === slug)
+    return getSourceProducts().find((p) => p.slug === slug)
   },
 }

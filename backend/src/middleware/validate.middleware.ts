@@ -23,6 +23,14 @@ export function validateRequest(schemas: ValidationTargets) {
             details[`${key}.${field}`] = messages.map(String)
           }
         }
+      } else if (key === 'query') {
+        // Express 5 defines `req.query` as a getter-only property on IncomingMessage.
+        Object.defineProperty(req, 'query', {
+          value: parsed.data,
+          writable: true,
+          configurable: true,
+          enumerable: true,
+        })
       } else {
         ;(req as unknown as Record<string, unknown>)[key] = parsed.data
       }

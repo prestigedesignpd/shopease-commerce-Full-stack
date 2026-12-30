@@ -78,6 +78,7 @@ export function CheckoutPage() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
   const items = useCartStore((state) => state.items)
   const getTotals = useCartStore((state) => state.getTotals)
+  const clearCart = useCartStore((state) => state.clearCart)
   const createOrder = useOrderStore((state) => state.createOrder)
   const [isPlacingOrder, setIsPlacingOrder] = useState(false)
   const selectedItems = items.filter((i) => i.selected)
@@ -203,7 +204,16 @@ export function CheckoutPage() {
       const unsyncedItems = displayItems.filter((item) => !UUID_RE.test(item.product.id))
       if (unsyncedItems.length > 0) {
         toast.error(
-          'One or more items in your cart are local preview products not yet synced to Supabase. Switch the storefront catalog to live API products or use VITE_DATA_MODE=mock to preview checkout.'
+          'Your cart has older preview items not synced to Supabase. Clear your cart and re-add from the live storefront.',
+          {
+            action: {
+              label: 'Clear Cart',
+              onClick: () => {
+                clearCart()
+                navigate('/products')
+              },
+            },
+          }
         )
         return
       }
