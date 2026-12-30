@@ -70,15 +70,23 @@ npx tsx src/scripts/seedAdmin.ts
 npx tsx src/scripts/seedCatalog.ts
 ```
 
-## Vercel Deployment (Serverless)
-1. Import the repo in Vercel and set **Root Directory** to `backend`.
-2. Framework Preset: **Other** | Build Command: `npm run build`.
-3. `backend/vercel.json` routes all requests to `backend/api/index.ts`, which exports the Express app.
-4. Set all environment variables from `backend/.env.example`, including:
+## Render Deployment (Recommended Production Hosting)
+A Render Blueprint (`../render.yaml`) is included at the repository root.
+
+1. In [Render](https://render.com), click **New +** → **Web Service** (or **Blueprint** to auto-read `render.yaml`).
+2. Connect `prestigedesignpd/shopease-commerce-Full-stack` (`main` branch).
+3. Settings:
+   - **Root Directory:** `backend`
+   - **Runtime:** `Node` (Node 20+)
+   - **Region:** `Frankfurt (EU Central)`
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `npm start`
+   - **Health Check Path:** `/api/health`
+4. Add every environment variable from `backend/.env.example` (do **not** set `PORT`—Render injects it automatically):
    - `NODE_ENV=production`
    - `FRONTEND_URL=https://your-frontend.vercel.app`
-5. In production (`NODE_ENV=production`), auth cookies automatically use `httpOnly: true`, `secure: true`, and `sameSite: 'none'` so cross-origin requests from your separate Vercel frontend work over HTTPS.
-6. Set your Paystack Webhook URL to `https://your-backend.vercel.app/api/payments/webhooks/paystack`.
+5. In production (`NODE_ENV=production`), auth cookies automatically use `httpOnly: true`, `secure: true`, and `sameSite: 'none'` so cross-origin requests from your Vercel frontend work over HTTPS.
+6. Set your Paystack Webhook URL to `https://your-render-service.onrender.com/api/payments/webhooks/paystack`.
 
 ## Scripts
 - `npm run dev` — Start dev server with `tsx watch`

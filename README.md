@@ -84,24 +84,25 @@ npm run dev            # Runs http://localhost:5173
 - Wrap `.env` passwords containing `#` in double quotes (e.g., `SEED_ADMIN_PASSWORD="Your#Password"`), because `dotenv` treats unquoted `#` as an inline comment.
 - Rotate all API keys, database passwords, and app passwords before launching to production, and switch Paystack from `sk_test_`/`pk_test_` to live keys.
 
-## Deploying Separately to Vercel
+## Deploying to Production (Render Backend + Vercel Frontend)
 
-Create **two** Vercel projects connected to this repository:
-
-### Project 1: Backend (`shopease-api`)
+### Backend on Render (`shopease-api`)
+Use the included [render.yaml](./render.yaml) Blueprint or create a **Web Service** on Render:
 - **Root Directory:** `backend`
-- **Framework Preset:** Other
-- **Build Command:** `npm run build`
-- **Output Directory:** *(leave blank — uses `api/index.ts` + `vercel.json`)*
-- **Environment Variables:** Set every key from `backend/.env.example` with `NODE_ENV=production` and `FRONTEND_URL=https://your-frontend.vercel.app`.
+- **Runtime:** `Node` (Node 20+)
+- **Region:** `Frankfurt (EU Central)`
+- **Build Command:** `npm install && npm run build`
+- **Start Command:** `npm start`
+- **Health Check Path:** `/api/health`
+- **Environment Variables:** Set every key from `backend/.env.example` with `NODE_ENV=production` and `FRONTEND_URL=https://your-frontend.vercel.app` (do not set `PORT`).
 
-### Project 2: Frontend (`shopease-web`)
+### Frontend on Vercel (`shopease-web`)
 - **Root Directory:** `frontend`
 - **Framework Preset:** Vite
 - **Build Command:** `npm run build`
 - **Output Directory:** `dist`
 - **Environment Variables:**
-  - `VITE_API_URL=https://your-backend.vercel.app/api`
+  - `VITE_API_URL=https://your-render-service.onrender.com/api`
   - `VITE_DATA_MODE=api`
   - `VITE_PAYSTACK_PUBLIC_KEY=pk_live_...` *(public key only)*
 
