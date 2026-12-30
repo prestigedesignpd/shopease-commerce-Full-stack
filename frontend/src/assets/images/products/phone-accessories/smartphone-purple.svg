@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F7F8FA"/>
+  <ellipse cx="200" cy="340" rx="124" ry="18" fill="#E5E7EB"/>
+  <!-- Back phone -->
+  <rect x="192" y="76" width="122" height="248" rx="22" fill="url(#phoneBack)" stroke="#4338CA" stroke-width="2"/>
+  <rect x="208" y="92" width="44" height="58" rx="12" fill="#312E81"/>
+  <circle cx="222" cy="108" r="8" fill="#0F172A" stroke="#6366F1" stroke-width="2"/>
+  <circle cx="222" cy="132" r="8" fill="#0F172A" stroke="#6366F1" stroke-width="2"/>
+  <circle cx="242" cy="120" r="6" fill="#0F172A" stroke="#6366F1" stroke-width="1.5"/>
+  <!-- Front phone -->
+  <rect x="86" y="68" width="126" height="256" rx="22" fill="#111827"/>
+  <rect x="93" y="75" width="112" height="242" rx="16" fill="url(#screen)"/>
+  <circle cx="149" cy="88" r="4" fill="#111827"/>
+  <defs>
+    <linearGradient id="phoneBack" x1="192" y1="76" x2="314" y2="324" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#818CF8"/>
+      <stop offset="0.5" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#4338CA"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="93" y1="75" x2="205" y2="317" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="0.5" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+</svg>

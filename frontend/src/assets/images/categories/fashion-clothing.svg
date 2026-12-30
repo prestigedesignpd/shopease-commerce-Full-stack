@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#F7F8FA"/>
+  <rect x="64" y="34" width="112" height="172" rx="18" fill="#151B26"/>
+  <rect x="74" y="48" width="92" height="144" rx="10" fill="url(#tshirtGrad)"/>
+  <circle cx="120" cy="60" r="3" fill="#151B26"/>
+  <defs>
+    <linearGradient id="tshirtGrad" x1="74" y1="48" x2="166" y2="192" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#374151"/>
+      <stop offset="1" stop-color="#1F2937"/>
+    </linearGradient>
+  </defs>
+</svg>

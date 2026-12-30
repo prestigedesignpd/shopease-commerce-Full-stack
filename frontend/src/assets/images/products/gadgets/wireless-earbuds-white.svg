@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F7F8FA"/>
+  <ellipse cx="200" cy="336" rx="108" ry="18" fill="#E5E7EB"/>
+  <!-- Case body -->
+  <rect x="108" y="172" width="184" height="148" rx="46" fill="url(#whiteCase)" stroke="#E5E7EB" stroke-width="2"/>
+  <!-- Open lid -->
+  <path d="M112 178C112 124 148 94 200 94C252 94 288 124 288 178H112Z" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="2"/>
+  <!-- Inner cavity -->
+  <rect x="122" y="168" width="156" height="24" rx="12" fill="#E5E7EB"/>
+  <!-- Left earbud -->
+  <rect x="148" y="128" width="20" height="72" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <ellipse cx="164" cy="136" rx="22" ry="18" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <circle cx="174" cy="136" r="5" fill="#4B5563"/>
+  <!-- Right earbud -->
+  <rect x="232" y="128" width="20" height="72" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <ellipse cx="236" cy="136" rx="22" ry="18" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <circle cx="226" cy="136" r="5" fill="#4B5563"/>
+  <!-- LED indicator -->
+  <circle cx="200" cy="238" r="4" fill="#22C55E"/>
+  <defs>
+    <linearGradient id="whiteCase" x1="108" y1="172" x2="292" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E5E7EB"/>
+    </linearGradient>
+  </defs>
+</svg>

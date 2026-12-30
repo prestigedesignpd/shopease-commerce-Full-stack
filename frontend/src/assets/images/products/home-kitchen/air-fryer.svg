@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F7F8FA"/>
+  <ellipse cx="200" cy="340" rx="108" ry="18" fill="#E5E7EB"/>
+  <!-- Body -->
+  <path d="M126 112C126 84 152 68 200 68C248 68 274 84 274 112L284 294C284 318 258 334 200 334C142 334 116 318 116 294L126 112Z" fill="url(#body)"/>
+  <!-- Gloss highlight -->
+  <path d="M142 120C142 100 162 88 184 88L178 296C154 294 136 286 136 272L142 120Z" fill="#FFFFFF" opacity="0.08"/>
+  <!-- Top control panel -->
+  <ellipse cx="200" cy="108" rx="68" ry="26" fill="#272D38"/>
+  <ellipse cx="200" cy="106" rx="52" ry="16" fill="#151B26"/>
+  <circle cx="200" cy="106" r="6" fill="#FF8A47"/>
+  <circle cx="178" cy="106" r="3" fill="#9CA3AF"/>
+  <circle cx="222" cy="106" r="3" fill="#9CA3AF"/>
+  <!-- Copper accent band -->
+  <path d="M120 198C145 212 255 212 280 198" stroke="#D97745" stroke-width="5" stroke-linecap="round"/>
+  <!-- Basket seam -->
+  <path d="M118 214C148 228 252 228 282 214" stroke="#111620" stroke-width="4"/>
+  <!-- Handle -->
+  <rect x="184" y="216" width="32" height="72" rx="12" fill="url(#copper)"/>
+  <rect x="190" y="224" width="20" height="56" rx="8" fill="#1F242D"/>
+  <defs>
+    <linearGradient id="body" x1="116" y1="68" x2="284" y2="334" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2D333F"/>
+      <stop offset="0.55" stop-color="#191D26"/>
+      <stop offset="1" stop-color="#11141B"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="184" y1="216" x2="216" y2="288" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDBA74"/>
+      <stop offset="1" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+</svg>

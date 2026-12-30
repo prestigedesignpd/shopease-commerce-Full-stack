@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #FFF4EC;
+  --color-brand-100: #FFE4D1;
+  --color-brand-200: #FFC5A0;
+  --color-brand-400: #FF8A47;
+  --color-brand-500: #FF6B1A;
+  --color-brand-600: #E85A0D;
+  --color-brand-700: #C24405;
+
+  --color-deal-red: #E53935;
+  --color-deal-red-dark: #C62828;
+  --color-highlight-yellow: #FFE047;
+
+  --color-ink-950: #111620;
+  --color-ink-900: #151B26;
+  --color-ink-800: #1F242D;
+  --color-ink-600: #4B5563;
+  --color-ink-500: #6B7280;
+  --color-ink-400: #9CA3AF;
+
+  --color-surface-page: #F5F6F8;
+  --color-surface-card: #FFFFFF;
+  --color-surface-well: #F7F8FA;
+  --color-border-subtle: #E5E7EB;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-surface-page);
+    color: var(--color-ink-800);
+    overflow-x: clip;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hero-orange-bg {
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+    linear-gradient(135deg, #FF7B1A 0%, #FF620A 52%, #F04E00 100%);
+}
+
+.promo-peach-bg {
+  background: linear-gradient(120deg, #FFF3E6 0%, #FFE4CC 65%, #FFD6B0 100%);
+}
+
+.promo-dark-bg {
+  background: linear-gradient(135deg, #272D38 0%, #171B22 100%);
+}
+
+.promo-purple-bg {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 60%, #5B21B6 100%);
+}

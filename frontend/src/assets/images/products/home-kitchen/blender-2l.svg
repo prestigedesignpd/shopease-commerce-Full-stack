@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F7F8FA"/>
+  <ellipse cx="200" cy="340" rx="95" ry="16" fill="#E5E7EB"/>
+  <!-- Lid -->
+  <rect x="134" y="64" width="132" height="26" rx="10" fill="#1F242D"/>
+  <!-- Jar -->
+  <path d="M138 90H262L248 232H152L138 90Z" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="3"/>
+  <!-- Smoothie fill -->
+  <path d="M144 128H256L244 226H156L144 128Z" fill="url(#smoothie)"/>
+  <!-- Handle -->
+  <path d="M260 112H284C294 112 300 118 300 128V194C300 204 294 210 284 210H252" stroke="#1F242D" stroke-width="12" stroke-linecap="round"/>
+  <!-- Base -->
+  <path d="M142 234H258L270 326H130L142 234Z" fill="url(#metal)"/>
+  <circle cx="200" cy="282" r="20" fill="#1F242D" stroke="#9CA3AF" stroke-width="3"/>
+  <circle cx="200" cy="282" r="6" fill="#FF6B1A"/>
+  <defs>
+    <linearGradient id="smoothie" x1="200" y1="128" x2="200" y2="226" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FB923C"/>
+      <stop offset="0.55" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="130" y1="234" x2="270" y2="326" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#374151"/>
+      <stop offset="0.5" stop-color="#1F242D"/>
+      <stop offset="1" stop-color="#111620"/>
+    </linearGradient>
+  </defs>
+</svg>

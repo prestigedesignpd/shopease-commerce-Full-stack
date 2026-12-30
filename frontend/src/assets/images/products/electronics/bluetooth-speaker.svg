@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F7F8FA"/>
+  <ellipse cx="200" cy="316" rx="135" ry="20" fill="#E5E7EB"/>
+  <!-- Speaker box isometric -->
+  <g transform="rotate(-12 200 200)">
+    <rect x="64" y="138" width="272" height="128" rx="28" fill="url(#spk)"/>
+    <rect x="78" y="152" width="166" height="100" rx="18" fill="#111620"/>
+    <!-- Mesh dots -->
+    <g fill="#2A3140">
+      <circle cx="102" cy="176" r="4"/><circle cx="122" cy="176" r="4"/><circle cx="142" cy="176" r="4"/><circle cx="162" cy="176" r="4"/><circle cx="182" cy="176" r="4"/><circle cx="202" cy="176" r="4"/><circle cx="222" cy="176" r="4"/>
+      <circle cx="102" cy="196" r="4"/><circle cx="122" cy="196" r="4"/><circle cx="142" cy="196" r="4"/><circle cx="162" cy="196" r="4"/><circle cx="182" cy="196" r="4"/><circle cx="202" cy="196" r="4"/><circle cx="222" cy="196" r="4"/>
+      <circle cx="102" cy="216" r="4"/><circle cx="122" cy="216" r="4"/><circle cx="142" cy="216" r="4"/><circle cx="162" cy="216" r="4"/><circle cx="182" cy="216" r="4"/><circle cx="202" cy="216" r="4"/><circle cx="222" cy="216" r="4"/>
+      <circle cx="102" cy="236" r="4"/><circle cx="122" cy="236" r="4"/><circle cx="142" cy="236" r="4"/><circle cx="162" cy="236" r="4"/><circle cx="182" cy="236" r="4"/><circle cx="202" cy="236" r="4"/><circle cx="222" cy="236" r="4"/>
+    </g>
+    <!-- Right passive radiator + blue LED ring -->
+    <circle cx="288" cy="202" r="38" fill="#111620" stroke="#3B82F6" stroke-width="5"/>
+    <circle cx="288" cy="202" r="22" fill="#232936"/>
+    <!-- LED strip accent -->
+    <rect x="78" y="152" width="166" height="4" rx="2" fill="#3B82F6" opacity="0.85"/>
+  </g>
+  <defs>
+    <linearGradient id="spk" x1="64" y1="138" x2="336" y2="266" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#374151"/>
+      <stop offset="0.5" stop-color="#1F242D"/>
+      <stop offset="1" stop-color="#111620"/>
+    </linearGradient>
+  </defs>
+</svg>
