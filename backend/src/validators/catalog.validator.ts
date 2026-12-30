@@ -23,7 +23,7 @@ export const productQuerySchema = z.object({
     .optional()
     .default('popular'),
   page: z.coerce.number().int().positive().optional().default(1),
-  pageSize: z.coerce.number().int().min(1).max(100).optional().default(24),
+  pageSize: z.coerce.number().int().min(1).max(200).optional().default(24),
 })
 
 export const createCategorySchema = z.object({

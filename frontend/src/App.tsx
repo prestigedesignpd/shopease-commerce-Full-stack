@@ -18,7 +18,7 @@ function App() {
     if (!env.isApiMode) return
     let active = true
     catalogApi
-      .listProducts({ pageSize: 100 })
+      .listProducts({ pageSize: 200 })
       .then((res) => {
         if (!active) return
         const rows = (res?.data?.items ?? []) as ApiStorefrontProduct[]
