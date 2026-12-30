@@ -140,12 +140,18 @@ async function runStartupDiagnostics() {
   console.log(`${line}\n`)
 }
 
-const server = app.listen(env.PORT, () => {
-  void runStartupDiagnostics()
-})
+const server = !process.env.VERCEL
+  ? app.listen(env.PORT, () => {
+      void runStartupDiagnostics()
+    })
+  : null
 
 function shutdown(signal: string) {
   console.log(`[ShopEase API] Received ${signal}. Closing server...`)
+  if (!server) {
+    process.exit(0)
+    return
+  }
   server.close(() => {
     console.log('[ShopEase API] Server closed cleanly.')
     process.exit(0)
@@ -154,3 +160,5 @@ function shutdown(signal: string) {
 
 process.on('SIGINT', () => shutdown('SIGINT'))
 process.on('SIGTERM', () => shutdown('SIGTERM'))
+
+export default app
